@@ -1,11 +1,16 @@
-:root{color-scheme:dark;--side:max(6vw,18px)}
+/* --film: the bubble's colours, used for link underlines */
+:root{color-scheme:dark;--film:linear-gradient(90deg,#ff5a1f,#ffb13d 18%,#ff2d87 42%,#b04dff 62%,#3d8bff 82%,#35d0e0);--side:max(6vw,18px)}
 *{box-sizing:border-box;min-width:0}
 html{background:#000;scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:#000;color:#f6f1f4;font:400 18px/1.6 "Host Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
 h1,h2,h3{font-weight:400;line-height:1.06;text-wrap:balance}
 h1,h2{font-family:"Bodoni Moda",Didot,serif;letter-spacing:-.025em;font-optical-sizing:none;font-variation-settings:"opsz" 26}
-a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+a{color:inherit;text-decoration:none}
+.mail,.page :is(p,li,figcaption) a,.nav a,.card h2 span{background:var(--film) 0 100%/100% 2px no-repeat;padding-bottom:.12em}
+.nav a:not(:hover,[aria-current]),.card:not(:hover,:focus-visible) h2 span,.page .more a:not(:hover){background-size:0 2px}
+:is(.mail,.page :is(p,li) a):hover{background-size:100% 4px}
+@media(prefers-reduced-motion:no-preference){.mail,.page :is(p,li) a,.nav a,.card h2 span{transition:background-size .35s ease-out}}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:2px solid #ff5aa8;outline-offset:4px;border-radius:6px}
@@ -18,7 +23,7 @@ main,footer{position:relative;z-index:1}
 .nav{position:fixed;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(4vw,18px) 26px;background:linear-gradient(#000 66%,#0000);pointer-events:none;font-size:17px}
 .nav a{pointer-events:auto;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
 .nav ul{list-style:none;display:flex;gap:clamp(16px,2.4vw,36px)}
-.nav a:hover,.nav [aria-current]{text-decoration:underline}
+.nav a{padding:0;background-position:0 calc(50% + .75em)}
 .btn,.tools button{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:#000a;box-shadow:inset 0 0 0 1px #ffffff70;text-decoration:none}
 .btn:hover,.tools button:hover{background:#fff;color:#000}
 .tools{position:fixed;z-index:3;right:max(4vw,18px);bottom:20px;display:flex;gap:10px;font-size:15px}
@@ -33,7 +38,6 @@ footer{padding:0 var(--side) 28px;font-size:15px}
 .card{display:block;text-decoration:none}
 .card img{width:100%;border-radius:10px}
 .card h2{margin-top:22px;font-size:clamp(32px,3.3vw,52px);text-shadow:0 0 14px #000}
-.card:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
 .home section>.card{width:min(46vw,680px)}
 .home section>.card.sq{width:min(38vw,54svh)}.home .sq h2{width:min(44vw,620px)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vh,80px) clamp(28px,6vw,110px);width:100%;max-width:1240px;margin:0 auto}
@@ -74,8 +78,8 @@ footer{padding:0 var(--side) 28px;font-size:15px}
 .page .contacts{list-style:none;padding:0}.page .contacts li{padding:0}.contacts a{font-size:clamp(22px,2.4vw,34px);overflow-wrap:anywhere}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .more{border:0}.page .more ul{list-style:none;padding:0;max-width:900px}.page .more li{padding:0;margin:0}
-.more a{display:flex;min-height:46px;align-items:center;text-decoration:none;font-size:19px;line-height:1.3}.more a:hover{text-decoration:underline}.more [aria-current]{color:#b9adb5}
-.more a.next{flex-direction:column;align-items:flex-start;width:max-content;max-width:100%;margin-bottom:34px;font-size:20px;line-height:1.4}.next span{display:block;color:#b9adb5;font-size:17px}
+.page .more li{padding:10px 0}.more a{font-size:19px;line-height:1.3}.page .more li a{padding:10px 0;background-position:0 calc(100% - 8px)}.page .more li a:hover{background-size:100% 2px}.more [aria-current]{color:#b9adb5}
+.more a.next{display:block;background:var(--film) 0 100%/0 2px no-repeat;padding-bottom:4px;width:max-content;max-width:100%;margin-bottom:34px;font-size:20px;line-height:1.4}.more a.next:hover{background-size:100% 2px}.next span{display:block;color:#b9adb5;font-size:17px}
 
 /* image viewer */
 dialog{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:#000f;color:#f6f1f4;overscroll-behavior:contain}
@@ -101,3 +105,5 @@ dialog .x{right:max(3vw,12px);top:12px}dialog .prev{left:max(3vw,12px);top:12px}
  .figs,.person{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.mail{background-size:100% 3px;filter:drop-shadow(0 0 3px #000) drop-shadow(0 0 5px #000)}
+.card h2 span{padding-bottom:0;background-position:0 calc(100% - .2em)}
