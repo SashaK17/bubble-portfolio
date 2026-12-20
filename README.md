@@ -15,6 +15,7 @@ Portfolio on black with animated soap bubbles drawn live in WebGL. Click a bubbl
 
 - Text is in each `.html` file. The menu and the "More work" list are repeated on every page.
 - `assets/site.css` is the design. `assets/site.js` holds the bubble's position, shape and colour for each section, plus the image viewer.
+- `assets/type.js` makes headline letters swell near the pointer and when a bubble pops. `PEAK` is the heaviest weight, `REACH` how far the effect spreads.
 - `silk-pop/bubble.js` is the bubble engine. Pop timing, droplets and springiness are in `MODES`.
 - To replace the resume, save the new files in `files/` under the same names.
 
