@@ -14,7 +14,7 @@ const sec=[...document.querySelectorAll('section')],now={...K[0]};
 const eng=Bubbles(c,{start:7,mode:document.body.dataset.mode,bodies:[{wob:.07,seed:1,pearl:.62},{wob:.07,seed:9,pearl:.62,len:1.1,neck:.2,flat:.3,twist:1.4},{seed:14,wob:.05,pearl:.5},...F.map((f,i)=>({seed:20+i*7,hue:i*.27,wob:.05,pearl:.4}))],
 frame(t,dt,E){const a=E.aspect,p=a<.9,f=Math.max(0,Math.min(K.length-1,scrollY/sec[0].offsetHeight)),i=Math.min(K.length-2,Math.floor(f)),u=f-i,e=u*u*(3-2*u),q=dt>=1||!dt?1:1-Math.exp(-dt*5);
  for(const k in now)now[k]+=(K[i][k]+(K[i+1][k]-K[i][k])*e-now[k])*q;
- const [A,B,C]=E.bodies,k=p?Math.min(1,a*1.12):Math.min(1,a/1.5),w=p?a*.3:a,up=p?.3*Math.min(1,Math.max(0,(K.length-1-f))):0;
+ const [A,B,C]=E.bodies,k=p?Math.min(.78,a*1.12):Math.min(1,a/1.5),w=p?a*.3:a,up=p?.3*Math.min(1,Math.max(0,(K.length-1-f))):0;
  A.x=now.x*w;A.y=now.y+up+Math.sin(t*.4)*.02;A.scale=now.s*k;A.len=now.len;A.neck=now.neck;A.flat=now.flat;A.twist=now.tw;A.rz=now.rz+Math.sin(t*.18)*.08;A.rx=t*.14+f*.9;A.ry=Math.sin(t*.2)*.2;A.hue=now.hue;
  A.tint=B.tint=[now.r*.9,now.g*1.1,1.05];
  B.x=now.x2*w;B.y=now.y2+up;B.scale=now.s2*k;B.hue=now.h2;B.rx=-t*.12;B.rz=t*.08+f;

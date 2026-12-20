@@ -1,9 +1,13 @@
 # Bubble portfolio
 
+Live site: https://sashak17.github.io/bubble-portfolio/ (hosted from the `github-pages` branch)
+
 Portfolio website mockups on black, with animated iridescent soap bubbles drawn live in WebGL. Plain HTML, CSS and JavaScript: no build step and no dependencies (fonts load from Google Fonts).
 
 ## What's here
 
+- `index.html`: the live home page, Silk with the Snap pop. It uses the styles and scripts in `silk-pop/`
+- `mockups.html`: links to every version
 - `site/`: the first three mockups, Molten, Orbit and Silk
 - `silk-pop/`: Silk with bubbles that pop when clicked, in three versions: Snap, Split and Slow motion
 
