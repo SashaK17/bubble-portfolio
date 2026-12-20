@@ -2,10 +2,10 @@
 :root{color-scheme:dark;--film:linear-gradient(90deg,#ff5a1f,#ffb13d 18%,#ff2d87 42%,#b04dff 62%,#3d8bff 82%,#35d0e0);--side:max(6vw,18px)}
 *{box-sizing:border-box;min-width:0}
 html{background:#000;scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:#000;color:#f6f1f4;font:400 18px/1.6 "Host Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#000;color:#f6f1f4;font:460 18px/1.6 "Host Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
 h1,h2,h3{font-weight:400;line-height:1.06;text-wrap:balance}
-h1,h2{font-family:"Bodoni Moda",Didot,serif;letter-spacing:-.025em;font-optical-sizing:none;font-variation-settings:"opsz" 26}
+h1,h2{font-family:"Bodoni Moda",Didot,serif;letter-spacing:-.025em;font-weight:580;font-optical-sizing:none;font-variation-settings:"opsz" 11}/* a lower opsz makes the thin strokes thicker. Weight and opsz are repeated in type.js */
 a{color:inherit;text-decoration:none}
 /* underlines: a plain line only where a link needs one, and the bubble gradient on hover */
 .mail,.page :is(p,li,figcaption) a,.nav a,.card h2>span{--plain:0;background:var(--film) 0 100%/0 2px no-repeat,linear-gradient(#f6f1f4,#f6f1f4) 0 100%/var(--plain) 1px no-repeat;padding-bottom:.12em}
@@ -13,7 +13,7 @@ a{color:inherit;text-decoration:none}
 .page .more a{--plain:0}
 :is(.mail,.page :is(p,li,figcaption) a,.nav a):is(:hover,:focus-visible),.card:is(:hover,:focus-visible) h2>span{background-size:100% 2px,var(--plain) 1px}
 /* variable font: links grow bolder on hover. Host Grotesk is equally wide at every weight, so nothing shifts */
-:is(.mail,.page :is(p,li,figcaption) a,.nav a,.more a,.btn,.tools button):is(:hover,:focus-visible){font-weight:680}
+:is(.mail,.page :is(p,li,figcaption) a,.nav a,.more a,.btn,.tools button):is(:hover,:focus-visible){font-weight:700}
 @media(prefers-reduced-motion:no-preference){.mail,.page :is(p,li,figcaption) a,.nav a,.more a,.card h2>span,.btn,.tools button{transition:background-size .3s ease-out,font-weight .22s ease-out}}
 /* variable font: headline letters, split up by type.js. Each keeps its own fixed width, so nothing around it moves */
 .split{text-shadow:none!important;filter:drop-shadow(0 0 7px #000)}

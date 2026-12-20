@@ -2,8 +2,8 @@
    Link weight on hover is plain CSS, in site.css.
    Headlines: every letter is its own small box of fixed width, and swells as the pointer comes near or when a bubble pops. */
 (async()=>{
-const PEAK=820,REACH=1.5;/* heaviest headline letter (400 to 900); reach of the pointer in letter heights */
-try{await Promise.all([document.fonts.load('400 40px "Bodoni Moda"'),document.fonts.ready])}catch{}
+const REST=580,OPSZ=11,PEAK=900,REACH=1.5;/* headline weight at rest and stroke setting, same as in site.css; heaviest letter (up to 900); reach of the pointer in letter heights */
+try{await Promise.all([document.fonts.load('580 40px "Bodoni Moda"'),document.fonts.ready])}catch{}
 
 const still=matchMedia('(prefers-reduced-motion: reduce)');if(still.matches)return;
 const heads=[...document.querySelectorAll('main :is(h1,h2)')].map(h=>{
@@ -25,7 +25,7 @@ function frame(now){raf=0;const dt=Math.min(.05,(now-last)/1000||.016);last=now;
    for(const w of waves){const d=(Math.hypot(x-w.x,y-w.y)-w.t*w.speed)/(fs*1.1);to=Math.max(to,Math.exp(-d*d)*(1-w.t/.9)*.9)}
    l.v+=(to-l.v)*(1-Math.exp(-dt*(to>l.v?waves.length?30:16:7)));if(Math.abs(to-l.v)>.004)o.busy=true;else l.v=to});
   o.hot=o.L.some(l=>l.v>0);/* still has bold letters to settle once the pointer is gone */
-  for(const l of o.L){const k=Math.round(400+(PEAK-400)*l.v);if(k!==l.k){l.k=k;l.el.style.fontVariationSettings=k===400?'':`"opsz" 26,"wght" ${k}`}}
+  for(const l of o.L){const k=Math.round(REST+(PEAK-REST)*l.v);if(k!==l.k){l.k=k;l.el.style.fontVariationSettings=k===REST?'':`"opsz" ${OPSZ},"wght" ${k}`}}
   go=go||o.busy}
  if(go)run()}
 function run(){if(!raf){if(performance.now()-last>60)last=performance.now();raf=requestAnimationFrame(frame)}}
