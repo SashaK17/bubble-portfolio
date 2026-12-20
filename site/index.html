@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Bubble portfolio mockups</title>
+<meta name="claude:search" content="Three interactive portfolio website mockups on black with animated iridescent soap bubbles. Switch between Molten, Orbit and Silk using the tabs at the top, then scroll and move the pointer to play with each design. Landing page concepts for a designer or creative developer, with liquid glass bubbles in red, magenta, orange and blue.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>:root{color-scheme:dark}*{box-sizing:border-box}html,body{height:100%;margin:0;background:#000;color:#fff;font:15px/1.2 system-ui,sans-serif}
+body{display:flex;flex-direction:column}nav{display:flex;justify-content:center;gap:4px;background:#17131a}
+a{color:#c9bfca;text-decoration:none;min-height:46px;padding:0 20px;display:flex;align-items:center}a:hover{color:#fff}a[aria-current]{color:#000;background:#fff}
+:focus-visible{outline:2px solid #ff5aa8;outline-offset:-4px}iframe{flex:1;border:0;width:100%;min-height:0;background:#000}</style></head><body>
+<nav aria-label="Mockups"><a href="#molten">Molten</a><a href="#orbit">Orbit</a><a href="#silk">Silk</a></nav><iframe id="f" title="Portfolio mockup"></iframe>
+<script>{const A=[...document.querySelectorAll('a')],go=()=>{const n=A.find(a=>a.hash===location.hash)||A[0];A.forEach(a=>a===n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));f.src=n.hash.slice(1)+'.html';f.title=n.textContent+' portfolio mockup'};addEventListener('hashchange',go);go()}</script></body></html>

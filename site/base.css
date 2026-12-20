@@ -1,0 +1,17 @@
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:#000;scroll-behavior:smooth}
+body{margin:0;background:#000;color:#f6f1f4;font:400 17px/1.55 "Host Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3{font-weight:400;line-height:1.04;text-wrap:balance}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid #ff5aa8;outline-offset:4px;border-radius:6px}
+canvas{display:block}
+.nogl{background:radial-gradient(ellipse at 60% 45%,#000 30%,#7a1040 44%,#ff6a1f 49%,#000 51%)}
+.soft{color:#b9adb5}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px max(4vw,18px)}
+.nav a{text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+.nav ul{display:flex;gap:clamp(16px,2.4vw,36px)}
+.nav a:hover{text-decoration:underline}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

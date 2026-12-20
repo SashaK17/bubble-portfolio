@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Silk bubble pops</title>
+<meta name="claude:search" content="Three versions of a black portfolio website with iridescent soap bubbles that pop when clicked. Switch between Snap, Split and Slow motion with the tabs, then click any bubble: the film tears open where it was touched, throws droplets, and a new bubble grows back. Interactive web animation demo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>:root{color-scheme:dark}*{box-sizing:border-box}html,body{height:100%;margin:0;background:#000;color:#fff;font:15px/1.2 system-ui,sans-serif}
+body{display:flex;flex-direction:column}nav{display:flex;justify-content:center;gap:4px;background:#17131a}
+a{color:#c9bfca;text-decoration:none;min-height:46px;padding:0 20px;display:flex;align-items:center}a:hover{color:#fff}a[aria-current]{color:#000;background:#fff}
+:focus-visible{outline:2px solid #ff5aa8;outline-offset:-4px}iframe{flex:1;border:0;width:100%;min-height:0;background:#000}</style></head><body>
+<nav aria-label="Pop styles"><a href="#snap">Snap</a><a href="#split">Split</a><a href="#slow">Slow motion</a></nav><iframe id="f" title="Portfolio mockup"></iframe>
+<script>{const A=[...document.querySelectorAll('a')],go=()=>{const n=A.find(a=>a.hash===location.hash)||A[0];A.forEach(a=>a===n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));f.src=n.hash.slice(1)+'.html';f.title=n.textContent+' portfolio mockup'};addEventListener('hashchange',go);go()}</script></body></html>

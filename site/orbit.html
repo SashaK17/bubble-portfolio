@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orbit portfolio mockup</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Gabarito:wght@400..700&display=swap"><link rel="stylesheet" href="base.css">
+<style>
+body{font-family:Gabarito,system-ui,sans-serif}
+.sky{position:relative;height:100svh;min-height:600px;overflow:hidden}
+.sky>canvas{position:absolute;inset:0;width:100%;height:100%}
+.nav{position:relative;z-index:2}
+h1{position:absolute;z-index:1;left:max(4vw,18px);bottom:clamp(24px,4vw,44px);font-size:clamp(30px,3.3vw,50px);max-width:15ch;pointer-events:none}
+.b{position:absolute;left:0;top:0;border-radius:50%;display:grid;place-content:center;justify-items:center;text-align:center;padding:0;line-height:1.1;text-shadow:0 0 14px #000,0 0 4px #000;touch-action:manipulation}
+.b strong{font-weight:500;font-size:var(--f);max-width:8em}.b span{white-space:nowrap;font-size:15px;color:#e5dbe1;margin-top:6px}
+.sky .b{transition:opacity .4s}.open .b,.open h1{opacity:0;visibility:hidden}
+h1{transition:opacity .4s}
+#d{position:absolute;z-index:3;inset:0;display:grid;place-content:center;text-align:center;padding:80px 12vw;visibility:hidden;opacity:0;transition:opacity .5s .25s;text-shadow:0 0 22px #000,0 0 6px #000}
+.open #d{visibility:visible;opacity:1}
+#d h2{font-size:clamp(42px,7vw,100px);font-weight:500;letter-spacing:-.02em}
+#d p{max-width:44ch;margin:20px auto 0;font-size:19px}
+#d div{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.pill{min-height:48px;padding:0 24px;border-radius:99px;background:#fff;color:#000;font-weight:500;text-shadow:none}.pill+.pill{background:#000;color:#fff;box-shadow:inset 0 0 0 1px #fff}
+.low{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,7vw,120px);padding:clamp(64px,9vw,130px) max(4vw,18px) 36px;align-items:start}
+.low h2{font-size:clamp(34px,4.4vw,64px);font-weight:500}
+.low p+p{margin-top:16px}.low .wide{grid-column:1/-1;font-size:15px}
+.mail{font-size:clamp(22px,2.4vw,34px)}
+@media(max-width:700px){.low{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}}
+</style></head><body>
+<header class="sky" id="sky"><canvas id="c" aria-hidden="true"></canvas>
+<nav class="nav"><a href="#sky">Noa Verran</a><ul><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<h1>Designer and developer. Pick a bubble.</h1><div id="bs"></div>
+<section id="d" aria-live="polite"><h2 id="dt" tabindex="-1"></h2><p id="dd"></p><div><button class="pill" id="next">Next project</button><button class="pill" id="back">Back to all</button></div></section></header>
+<main class="low" id="about"><h2>Playful on the surface, careful underneath.</h2><div><p>I work across identity, web and motion, from the first sketch through to the code that ships.</p><p>I like projects with a strange brief, a small team and room to make something people want to poke at.</p></div>
+<h2 id="contact">Say hello</h2><p><a class="mail" href="mailto:hello@example.com">hello@example.com</a></p><p class="wide soft">Mockup with sample name, projects and contact details.</p></main>
+<script src="bubble.js"></script><script>{
+// x,y: home position (-1..1 of the view) on wide and tall screens; r: radius
+const P=[
+{n:'Halden Radio',k:'Identity',d:'A radio station identity built from sound waves, with a web player that redraws the logo as each show plays.',w:[-.02,.12],t:[-.2,.42],r:.5,b:{len:1.12,neck:.2,flat:.25,twist:1.6,hue:.12,seed:1,pearl:.35}},
+{n:'Saltworks',k:'Online shop',d:'A quiet shop for a small sea-salt maker, where the product photography does most of the talking.',w:[.56,.3],t:[.42,.02],r:.36,b:{hue:.55,seed:8,tint:[1,1,1.15],len:1.06,flat:.2,twist:1}},
+{n:'Night Ferry',k:'Film titles',d:'An opening title sequence drawn from reflections on dark water, made entirely in code.',w:[-.56,.2],t:[-.45,-.12],r:.33,b:{hue:.28,seed:13,tint:[1.15,.9,.9]}},
+{n:'Common Thread',k:'Exhibition',d:'A site for a textile exhibition that visitors unravel as they scroll from room to room.',w:[.3,-.46],t:[.3,-.44],r:.34,b:{hue:.4,seed:21,len:1.1,neck:.2,flat:.3,twist:2}},
+{n:'Tiny Weather',k:'App',d:'A one-glance forecast app that answers a single question: do I need a coat?',w:[.8,-.42],t:[.6,.6],r:.22,b:{hue:.8,seed:30,tint:[1,1,1.1]}}];
+const S=P.map(p=>({x:p.w[0]*1.6,y:p.w[1],vx:0,vy:0,r:p.r}));let open=-1,from=0;
+bs.innerHTML=P.map((p,i)=>`<button class="b" id="b${i}"><strong>${p.n}</strong><span>${p.k}</span></button>`).join('');
+const B=[...document.querySelectorAll('.b')];
+const tiny=[[-.28,-.42,.09],[.3,.84,.06],[-.85,-.2,.06],[.93,.55,.08],[.06,-.75,.05]];
+const eng=Bubbles(c,{start:5,bodies:[...P.map(p=>({...p.b,wob:.05})),...tiny.map((q,i)=>({seed:40+i*3,hue:i*.23,wob:.04}))],
+frame(t,dt,E){const a=E.aspect,tall=a<.95,H=c.clientHeight,k=tall?Math.min(.82,a*1.25):Math.min(1,a/1.55),m=E.mouse;
+ const ease=dt>=1?1:1-Math.exp(-dt*3.5);
+ S.forEach((s,i)=>{const p=P[i],h=tall?p.t:p.w,me=open===i;
+  let tx=h[0]*a+Math.sin(t*.4+i*2)*.03,ty=h[1]+Math.sin(t*.5+i*1.7)*.035,tr=p.r*k;
+  if(open>=0){if(me){tx=0;ty=0;tr=Math.max(.8,Math.min(a*.9,.98))}else{const q=Math.atan2(ty,tx+.001);tx+=Math.cos(q)*a*1.6;ty+=Math.sin(q)*1.8}}
+  if(dt>=1){s.x=tx;s.y=ty;s.r=tr}else{
+   let ax=(tx-s.x)*7,ay=(ty-s.y)*7;
+   if(open<0){const dx=s.x-m.x,dy=s.y-m.y,q=Math.hypot(dx,dy)+.001,g=q>s.r?Math.max(0,s.r+.22-q)*m.f*22:0;ax+=dx/q*g;ay+=dy/q*g;
+    S.forEach((o,j)=>{if(j===i)return;const ex=s.x-o.x,ey=s.y-o.y,e=Math.hypot(ex,ey)+.001,l=(s.r+o.r)*.97-e;if(l>0){ax+=ex/e*l*26;ay+=ey/e*l*26}})}
+   s.vx=(s.vx+ax*dt)*Math.exp(-dt*3.2);s.vy=(s.vy+ay*dt)*Math.exp(-dt*3.2);s.x+=s.vx*dt;s.y+=s.vy*dt;s.r+=(tr-s.r)*ease}
+  const o=E.bodies[i];o.x=s.x;o.y=s.y;o.scale=s.r*.95;o.rx=t*.12+i;o.rz=Math.sin(t*.16+i)*.6+i;o.ry=Math.sin(t*.2+i)*.3;
+  const z=s.r*H,el=B[i];el.style.width=el.style.height=z*.94+'px';el.style.setProperty('--f',Math.max(16,z*.1)+'px');
+  el.style.transform=`translate(${(s.x/a+1)/2*c.clientWidth-z*.47}px,${(1-s.y)/2*H-z*.47}px)`});
+ tiny.forEach((q,i)=>{const o=E.bodies[P.length+i];o.x=q[0]*a+Math.sin(t*.3+i)*.05;o.y=q[1]+Math.sin(t*.37+i*2)*.07;o.scale=q[2]*(open<0?1:.5)*k;o.rx=t*.2})}});
+const show=i=>{open=i;dt.textContent=P[i].n;dd.textContent=P[i].d;sky.classList.add('open');eng.draw();dt.focus({preventScroll:true})};
+const close=()=>{if(open<0)return;open=-1;sky.classList.remove('open');eng.draw();B[from].focus({preventScroll:true})};
+B.forEach((b,i)=>b.onclick=()=>{from=i;show(i)});next.onclick=()=>{from=(open+1)%P.length;show(from)};back.onclick=close;
+addEventListener('keydown',e=>e.key==='Escape'&&close());
+}</script></body></html>
