@@ -1,20 +1,23 @@
-# Bubble portfolio
+# Sasha K. Portfolio
 
 Live site: https://sashak17.github.io/bubble-portfolio/ (hosted from the `github-pages` branch)
 
-Portfolio website mockups on black, with animated iridescent soap bubbles drawn live in WebGL. Plain HTML, CSS and JavaScript: no build step and no dependencies (fonts load from Google Fonts).
+Portfolio on black with animated soap bubbles drawn live in WebGL. Click a bubble to pop it. Plain HTML, CSS and JavaScript: no build step and no dependencies (fonts load from Google Fonts).
 
-## What's here
+## Pages
 
-- `index.html`: the live home page, Silk with the Snap pop. It uses the styles and scripts in `silk-pop/`
-- `mockups.html`: links to every version
-- `site/`: the first three mockups, Molten, Orbit and Silk
-- `silk-pop/`: Silk with bubbles that pop when clicked, in three versions: Snap, Split and Slow motion
-
-Open `index.html` in either folder in a browser and use the tabs to switch versions.
+- `index.html`: home, with all nine projects
+- One page per project: `accessibility-governance`, `steam-migration`, `ai-ready-ux`, `department-identity`, `network`, `prepay`, `chevron`, `xforce`, `illustrations`
+- `recognition.html` and `about.html` (Contact)
+- `images/` holds the pictures, `files/` the resume as PDF and DOCX
 
 ## Changing things
 
-- Page text is in each `.html` file. Names, projects and contact details are samples.
-- `silk-pop/silk.js` holds the bubble's position, shape and colour for each section.
-- `silk-pop/bubble.js` is the bubble engine. Pop timing, droplets and springiness for each version are in `MODES`.
+- Text is in each `.html` file. The menu and the "More work" list are repeated on every page.
+- `assets/site.css` is the design. `assets/site.js` holds the bubble's position, shape and colour for each section, plus the image viewer.
+- `silk-pop/bubble.js` is the bubble engine. Pop timing, droplets and springiness are in `MODES`.
+- To replace the resume, save the new files in `files/` under the same names.
+
+## Earlier mockups
+
+`mockups.html` links to the design studies in `site/` and `silk-pop/`. Their names and projects are samples.

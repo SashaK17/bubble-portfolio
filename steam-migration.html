@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Migrating Player Libraries from Bethesda.net to Steam | Sasha K.</title>
+<meta name="description" content="Design leadership for a high-risk, irreversible account migration">
+<meta property="og:title" content="Migrating Player Libraries from Bethesda.net to Steam | Sasha K."><meta property="og:description" content="Design leadership for a high-risk, irreversible account migration"><meta property="og:image" content="https://sashak17.github.io/bubble-portfolio/images/steam-migration-cover.webp">
+<link rel="icon" href="icon-64.png" sizes="64x64" type="image/png"><link rel="icon" href="icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&family=Bodoni+Moda:opsz,wght@6..96,400&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head><body><a class="skip" href="#main">Skip to content</a><canvas id="c" aria-hidden="true"></canvas>
+<nav class="nav" aria-label="Main"><a href="./">Sasha K.</a><ul><li><a href="./#work">Work</a></li><li><a href="recognition.html">Recognition</a></li><li><a href="about.html">Contact</a></li></ul></nav>
+<main id="main" class="page"><article>
+<header class="top"><h1>Migrating Player Libraries from Bethesda.net to Steam</h1><p>Design leadership for a high-risk, irreversible account migration</p></header>
+<div class="cover"><img src="images/steam-migration-cover.webp" alt="News article about the Bethesda launcher closing and moving games to Steam" width="1600" height="1088"></div>
+<section>
+<h2>At a Glance</h2>
+<dl class="glance">
+<dt>Role</dt><dd>Design Manager</dd>
+<dt>Team</dt><dd>One Product Designer</dd>
+<dt>Timeline</dt><dd>Approximately six weeks from design through launch</dd>
+<dt>My contribution</dt><dd>Design direction, UX-flow approval, accessibility review, risk management, and cross-functional alignment</dd>
+<dt>Outcome</dt><dd>A live migration experience used by Bethesda.net players</dd>
+</dl>
+</section>
+<section>
+<h2>Context</h2>
+<p>In 2022, Bethesda retired its PC launcher and enabled players to transfer their game libraries to Steam. The migration included games, expansions, DLC, wallet balances, virtual currencies, subscriptions, and selected player data.</p>
+<p>The central UX challenge was trust. Players needed confidence that they were connecting the correct accounts and would retain access to content they had already purchased.</p>
+</section>
+<section>
+<h2>The Challenge</h2>
+<p>The migration was built on an existing account-linking system with known usability problems. Account linking was already a major source of Customer Support contacts. Players could unknowingly use a secondary Bethesda.net account or connect a Steam account associated with another profile.</p>
+<p>Additional constraints included:</p>
+<ul>
+<li>Transfers were permanent and could not be reversed.</li>
+<li>Games and entitlements could transfer at different speeds.</li>
+<li>Players were not automatically notified when processing finished.</li>
+<li>Some saved progress required separate, game-specific steps.</li>
+<li>The broader account system could not be redesigned within the deadline.</li>
+<li>Backend development and UX design proceeded in parallel.</li>
+</ul>
+</section>
+<section>
+<h2>My Role</h2>
+<p>One Product Designer created the detailed user flow and interface mockups using the established Bethesda.net style guide.</p>
+<p>As Design Manager, I supervised the work, provided design direction, reviewed and approved the end-to-end flow and final solution, and supported accessibility throughout the process.</p>
+<p>I worked closely with the Product Director and Development Directors to balance player needs, technical constraints, and the accelerated delivery schedule.</p>
+<h3>User Flow</h3>
+<div class="gal n1 tall" style="max-width:554px">
+<a class="zoom" style="--r:0.729" href="images/steam-user-flow.webp"><img src="images/steam-user-flow.webp" alt="Flow chart of the migration, from account linking checks to partial, failed and successful transfers" width="1272" height="1746" loading="lazy"></a>
+</div>
+<p class="cap"><em>The Product Designer created the detailed migration flow under my supervision. I reviewed the structure, critical states, risks, and overall readiness before approving the solution.</em></p>
+</section>
+<section>
+<h2>Our Approach</h2>
+<p>Our reviews focused on the most consequential parts of the journey:</p>
+<ul>
+<li>Clearly identifying the connected Bethesda.net and Steam accounts</li>
+<li>Explaining what would and would not transfer</li>
+<li>Communicating that the migration was permanent</li>
+<li>Providing progress, success, and error states</li>
+<li>Allowing players to leave and return while processing continued</li>
+<li>Creating clear recovery and Customer Support paths</li>
+<li>Making critical warnings, actions, and status information accessible</li>
+</ul>
+</section>
+<section>
+<h2>Key Leadership Decision: Making Progress Visible</h2>
+<p>The initial technical proposal displayed only the final transfer result. I challenged this approach because migrations were asynchronous: individual games could complete at different times, and service delays could extend the process.</p>
+<p>Without an intermediate state, players could interpret the lack of a result as a failure, repeat the action, or contact Customer Support unnecessarily.</p>
+<p>I advocated for a clear <strong>Transfer in Progress</strong> state that:</p>
+<ul>
+<li>Confirmed that the transfer had started</li>
+<li>Explained that processing could take time</li>
+<li>Allowed players to leave the page safely</li>
+<li>Told them where to return to check progress</li>
+<li>Distinguished an active transfer from an error</li>
+</ul>
+<p>This state was incorporated into the shipped experience.</p>
+<h3>Final Experience</h3>
+<p class="cap"><em>The final designs followed the Bethesda.net style guide and provided clear differentiation between verification, processing, success, and error states.</em></p>
+<div class="gal n8 wide" style="max-width:6749px">
+<a class="zoom" style="--r:1.168" href="images/steam-1.webp"><img src="images/steam-1.webp" alt="Move games page, step one: link your Steam account" width="1600" height="1370" loading="lazy"></a>
+<a class="zoom" style="--r:1.366" href="images/steam-2.webp"><img src="images/steam-2.webp" alt="Transfer finished, with one game in the library" width="1600" height="1171" loading="lazy"></a>
+<a class="zoom" style="--r:1.365" href="images/steam-3.webp"><img src="images/steam-3.webp" alt="Transfer finished, with six games in the library" width="1600" height="1172" loading="lazy"></a>
+<a class="zoom" style="--r:1.366" href="images/steam-4.webp"><img src="images/steam-4.webp" alt="Error completing transfer, with a retry button and a support link" width="1600" height="1171" loading="lazy"></a>
+<a class="zoom" style="--r:1.368" href="images/steam-5.webp"><img src="images/steam-5.webp" alt="Transfer in progress message" width="1600" height="1170" loading="lazy"></a>
+<a class="zoom" style="--r:1.518" href="images/steam-6.webp"><img src="images/steam-6.webp" alt="Are you sure? dialog asking the player to confirm the transfer" width="1600" height="1054" loading="lazy"></a>
+<a class="zoom" style="--r:1.238" href="images/steam-7.webp"><img src="images/steam-7.webp" alt="Steam account linked, with step two ready to start the transfer" width="1600" height="1292" loading="lazy"></a>
+<a class="zoom" style="--r:1.225" href="images/steam-8.webp"><img src="images/steam-8.webp" alt="Linked Steam account with a warning and an option to change accounts" width="1600" height="1306" loading="lazy"></a>
+</div>
+</section>
+<section>
+<h2>Working Within Legacy Constraints</h2>
+<p>The project exposed broader weaknesses in the account-linking experience that could not be resolved within the six-week timeline.</p>
+<p>We raised these risks with leadership and used the migration experience to reinforce the need for a future account-system redesign. This required balancing two responsibilities: delivering a safe experience within the existing architecture while advocating for longer-term structural improvements.</p>
+</section>
+<section>
+<h2>Outcome</h2>
+<p>The migration experience launched and allowed players to transfer eligible games and digital content to Steam.</p>
+<p>I did not have access to formal success metrics. Migration-related questions initially became a major source of Customer Support contacts and declined after the initial launch period. Incorrectly linked accounts remained a persistent issue.</p>
+<p>An independent player walkthrough provides public evidence of the live experience. The player completed the migration without assistance, confirmed that his games and Fallout 76 Atoms transferred successfully, and described the process as easy and fast.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/3jgV3NCkVTU" title="YouTube video: How To Transfer Your Bethesda Launcher Account To Steam." loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+</section>
+<section>
+<h2>What This Demonstrates</h2>
+<ul>
+<li>Design leadership under an accelerated deadline</li>
+<li>Supervision and support of a Product Designer</li>
+<li>UX risk management for an irreversible transaction</li>
+<li>Close collaboration with Product and Development leadership</li>
+<li>Accessibility oversight</li>
+<li>Parallel design and engineering delivery</li>
+<li>Decision-making within legacy-system constraints</li>
+<li>Advocacy for long-term platform improvements</li>
+</ul>
+</section>
+<section>
+<h2>Public Evidence</h2>
+<ul>
+<li><a href="https://bethesda.net/en-US/news/sunsetting-the-bethesda-net-launcher-and-migrating-to-steam">Bethesda’s official announcement</a></li>
+<li><a href="https://help.bethesda.net/app/answers/detail/a_id/55833/~/steam-migration---walkthrough---bethesda.net">Official migration walkthrough</a></li>
+<li><a href="https://www.youtube.com/watch?v=3jgV3NCkVTU">Independent player video</a></li>
+<li><a href="https://www.engadget.com/bethesda-pc-launcher-shut-down-steam-171552109.html">Engadget coverage</a></li>
+<li><a href="https://www.ghacks.net/2022/04/28/bethesda-launcher-is-being-shuttered-and-heres-how-to-transfer-your-games-to-steam-for-free/">gHacks coverage</a></li>
+</ul>
+</section>
+</article>
+<section class="more"><h2>More work</h2><a class="next" href="ai-ready-ux.html"><span>Next project</span>Building an AI-Ready UX Practice</a>
+<ul><li><a href="accessibility-governance.html">AI-Assisted Accessibility Governance</a></li>
+<li><a href="steam-migration.html" aria-current="page">Migrating Player Libraries from Bethesda.net to Steam</a></li>
+<li><a href="ai-ready-ux.html">Building an AI-Ready UX Practice</a></li>
+<li><a href="department-identity.html">Creating a Department-Wide Identity at Bethesda Softworks</a></li>
+<li><a href="network.html">Network Intelligent. Mobile 2017</a></li>
+<li><a href="prepay.html">Prepay Responsive. Web Design 2017</a></li>
+<li><a href="chevron.html">Chevron ExtraMile Extras. Mobile 2016</a></li>
+<li><a href="xforce.html">xForce Country. Dashboard 2015</a></li>
+<li><a href="illustrations.html">Illustration &amp; Painting</a></li></ul></section></main>
+<footer class="soft">Copyright © 2026, Sasha K.</footer>
+<script src="silk-pop/bubble.js"></script><script src="assets/site.js"></script>
+</body></html>
