@@ -42,7 +42,7 @@ footer{padding:0 var(--side) 28px;font-size:15px}
 .home section{min-height:100svh;padding:100px var(--side) clamp(56px,8vh,90px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .home h1{font-size:clamp(64px,9.6vw,150px)}
 .home #intro{justify-content:flex-end}
-.home #intro p{margin-top:18px;max-width:36ch;font-size:20px;text-shadow:0 0 12px #000}
+.home #intro p{margin-top:18px;max-width:46ch;font-size:20px;text-shadow:0 0 12px #000}
 .home .r{align-items:flex-end}
 .card{display:block;text-decoration:none}
 .card img{width:100%;border-radius:10px}
