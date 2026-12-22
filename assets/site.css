@@ -56,6 +56,9 @@ footer{padding:0 var(--side) 28px;font-size:15px}
 .mid h2{font-size:clamp(48px,6.4vw,96px)}.mid p{margin-top:24px}
 .mail{font-size:clamp(20px,2.4vw,32px);overflow-wrap:anywhere}
 
+/* the font sets hyphens tight against the letters: a little air, without real spaces in the text */
+.hy{white-space:nowrap}.hy i{font-style:normal;margin:0 .16em}
+
 /* project, recognition and contact pages */
 .page{padding:0 var(--side) 110px}
 .top{min-height:64svh;padding:130px 0 48px;display:flex;flex-direction:column;justify-content:flex-end}
