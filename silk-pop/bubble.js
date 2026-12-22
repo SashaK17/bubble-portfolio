@@ -170,5 +170,5 @@ document.documentElement.addEventListener('pointerleave',()=>tf=0);
 const free=e=>!e.target.closest('a,button');
 addEventListener('pointerdown',e=>{if(!free(e))return;const h=E.hit(...E.point(e));if(h)E.poke(h.b,h.dir,.05)});
 addEventListener('click',e=>{if(!free(e)||String(getSelection()))return;const h=E.hit(...E.point(e));if(h)E.pop(h.b,h.dir)});
-canvas.addEventListener('webglcontextlost',()=>canvas.classList.add('nogl'));
+canvas.addEventListener('webglcontextlost',()=>canvas.style.visibility='hidden');/* a lost canvas turns white, so hide it and leave the black page */
 E.draw();run();return E}
