@@ -47,9 +47,9 @@ footer{padding:0 var(--side) 28px;font-size:15px}
 .card{display:block;text-decoration:none}
 .card img{width:100%;border-radius:10px}
 .card h2{margin-top:22px;font-size:clamp(32px,3.3vw,52px);text-shadow:0 0 14px #000}
-.home section>.card{width:min(46vw,680px)}
-.home section>.card.sq{width:min(38vw,54svh)}.home .sq h2{width:min(44vw,620px)}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vh,80px) clamp(28px,6vw,110px);width:100%;max-width:1240px;margin:0 auto}
+.home section>.card{width:min(58vw,1000px)}
+.home section>.card.sq{width:min(46vw,62svh)}.home .sq h2{width:min(60vw,1000px)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vh,80px) clamp(24px,2.8vw,48px);--wide:min(94vw,1600px);width:var(--wide);margin:0 calc((100% - var(--wide))/2)}
 .pair img{aspect-ratio:1.6;object-fit:cover}
 .pair h2{font-size:clamp(25px,2.3vw,36px);margin-top:18px}
 .home .mid{align-items:center;text-align:center}
@@ -73,13 +73,17 @@ footer{padding:0 var(--side) 28px;font-size:15px}
 .glance{display:grid;grid-template-columns:max-content 1fr;gap:14px 32px;max-width:760px;text-shadow:0 0 10px #000}
 .glance dt{color:#b9adb5}
 .cap{color:#b9adb5;font-size:16px}.cap em{font-style:normal}
+/* --max: how wide a gallery may get. On big screens it reaches past the text column, close to the window edges */
+.gal,.figs{--wide:min(94vw,var(--max,1600px));width:var(--wide);margin-left:min(0px,(100% - var(--wide))/2)!important}
 .gal{display:flex;gap:clamp(12px,1.6vw,24px);margin:34px 0;align-items:flex-start}
 .gal+p{margin-top:0}
 .zoom{display:block;flex:var(--r) 1 0;cursor:zoom-in;border-radius:8px}
 .zoom img{width:100%;border-radius:8px}
 .zoom:hover img{filter:brightness(1.1)}
-.gal.n8,.gal.n10{display:grid;grid-template-columns:1fr 1fr;max-width:1200px!important}.gal.n10{grid-template-columns:repeat(5,1fr)}
-.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.6vw,40px);margin-top:34px;max-width:1240px}
+.gal.in{--wide:min(100%,var(--max))}/* lines up with the text */
+.gal:is(.two,.c3,.c4){display:grid;grid-template-columns:repeat(var(--c,2),1fr)}.gal.c3{--c:3}.gal.c4{--c:4}
+.gal.first .zoom:first-child,.gal.last .zoom:last-child{grid-column:1/-1}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.6vw,40px);margin-top:34px}
 .figs .zoom img{aspect-ratio:.75;object-fit:cover}.figs figcaption{margin-top:16px;font-size:17px;text-shadow:0 0 10px #000}
 .video{max-width:900px;aspect-ratio:16/9;margin:34px 0}.video iframe{width:100%;height:100%;border:0;border-radius:8px;display:block;background:#15090f}
 .person{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start;padding-top:0!important}
@@ -106,12 +110,19 @@ dialog .x{right:max(3vw,12px);top:12px}dialog .prev{left:max(3vw,12px);top:12px}
  .home #intro{padding-bottom:96px}
  .home section>.card,.home section>.card.sq,.home .sq h2{width:100%}.home section>.card.sq img{width:74%}
  .home .mid{justify-content:center;align-items:center}
- .pair{gap:34px 16px}.pair h2{font-size:21px;margin-top:12px;letter-spacing:-.01em;line-height:1.15}
+ .pair{gap:44px}.pair h2{margin-top:12px;letter-spacing:-.01em;line-height:1.15}
  .top{min-height:58svh}
  .glance{grid-template-columns:1fr;gap:2px}.glance dd{margin-bottom:14px}
- .gal.wide,.gal.n8{display:grid;grid-template-columns:1fr}.gal.tall{display:grid;grid-template-columns:1fr 1fr;max-width:none!important}
- .gal.n1{display:flex}
+ .gal.wide,.gal.tall{display:grid;grid-template-columns:minmax(0,1fr)}
+ .pair{grid-template-columns:minmax(0,1fr);width:100%;margin:0}.pair h2{font-size:26px}
  .figs,.person{grid-template-columns:1fr}
+}
+/* small screens: phone screens and very wide diagrams stay large, and you swipe sideways through them */
+@media(max-width:900px){
+ .gal:is(.strip,.pan){display:flex;width:100vw;margin-left:calc(var(--side)*-1)!important;padding:0 var(--side);scroll-padding:0 var(--side);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-color:#ffffff70 #0000;padding-bottom:14px}
+ .strip .zoom{flex:none;width:min(74vw,340px);scroll-snap-align:start}
+ .pan .zoom{flex:none;width:max(100%,800px)}
+ .gal:is(.strip,.pan) .zoom:focus-visible{outline-offset:-3px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .mail{filter:drop-shadow(0 0 3px #000) drop-shadow(0 0 5px #000)}
